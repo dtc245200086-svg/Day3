@@ -1,0 +1,35 @@
+@model List<Product>
+
+<h2>Danh sách sản phẩm</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Tạo sản phẩm mới</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Mã SP</th>
+            <th>Tên</th>
+            <th>Giá</th>
+            <th>Mô tả</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <td>@product.Id</td>
+                <td>@product.Name</td>
+                <td>@product.Price.ToString("C")</td>
+                <td>@product.Description</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@product.Id" class="btn btn-link">Chi tiết</a> |
+                    <a asp-action="Edit" asp-route-id="@product.Id" class="btn btn-link">Sửa</a> |
+                    <a asp-action="Delete" asp-route-id="@product.Id" class="btn btn-link text-danger">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
